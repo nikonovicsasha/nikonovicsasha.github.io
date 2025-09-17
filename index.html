@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пьяный сайт</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45aaf2, #fdcb6e);
+            background-size: 400% 400%;
+            animation: drunkenBackground 15s ease infinite;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        @keyframes drunkenBackground {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 50% 100%; }
+            50% { background-position: 100% 50%; }
+            75% { background-position: 50% 0%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            transform: rotate(0deg);
+            transition: transform 0.5s ease;
+        }
+
+        h1 {
+            color: #ff4757;
+            text-shadow: 3px 3px 0 #fed330;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            animation: wobble 2s infinite alternate;
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(-10px) rotate(-5deg); }
+            50% { transform: translateX(10px) rotate(5deg); }
+            75% { transform: translateX(-5px) rotate(-3deg); }
+        }
+
+        .buttons-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            transform: rotate(0deg);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:hover {
+            transform: scale(1.1) rotate(3deg);
+        }
+
+        .btn1 { background-color: #fd9644; color: white; }
+        .btn2 { background-color: #a55eea; color: white; }
+        .btn3 { background-color: #26de81; color: white; }
+        .btn4 { background-color: #fc5c65; color: white; }
+        .btn5 { background-color: #4b7bec; color: white; }
+
+        .message-box {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 15px;
+            border: 3px dashed #fed330;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            resize: none;
+            background-color: rgba(253, 211, 48, 0.2);
+            transform: rotate(0deg);
+            transition: transform 0.5s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-style: solid;
+            transform: rotate(1deg);
+        }
+
+        .save-btn {
+            background-color: #2d98da;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .save-btn:hover {
+            background-color: #45aaf2;
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .messages {
+            width: 100%;
+            text-align: left;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            padding: 15px;
+            max-height: 200px;
+            overflow-y: auto;
+            border: 2px solid #a55eea;
+        }
+
+        .message-item {
+            padding: 10px;
+            border-bottom: 1px solid #d1d8e0;
+            animation: messageAppear 0.5s ease;
+        }
+
+        @keyframes messageAppear {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .message-item:last-child {
+            border-bottom: none;
+        }
+
+        .drunken-element {
+            transition: all 0.5s ease;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #a5b1c2;
+            text-align: center;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            button { padding: 12px 20px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container drunken-element">
+        <h1>Пьяный Сайт 🍻</h1>
+        
+        <div class="buttons-container">
+            <button class="btn1" onclick="rotatePage()">Вращать всё!</button>
+            <button class="btn2" onclick="changeColors()">Сменить цвета</button>
+            <button class="btn3" onclick="shakeEverything()">Трясти всё!</button>
+            <button class="btn4" onclick="makeBigger()">Увеличить!</button>
+            <button class="btn5" onclick="makeSmaller()">Уменьшить!</button>
+        </div>
+        
+        <div class="message-box">
+            <textarea id="messageInput" placeholder="Напишите что-нибудь... если сможете 😉"></textarea>
+        </div>
+        
+        <button class="save-btn" onclick="saveMessage()">Сохранить сообщение</button>
+        
+        <div class="messages">
+            <h3>Сохранённые сообщения:</h3>
+            <div id="messagesList"></div>
+        </div>
+        
+        <div class="footer">
+            <p>Осторожно: этот сайт может быть опасен для трезвых людей!</p>
+        </div>
+    </div>
+
+    <script>
+        // Функция для вращения страницы
+        function rotatePage() {
+            const randomRotate = (Math.random() * 10) - 5;
+            document.body.style.transform = `rotate(${randomRotate}deg)`;
+            
+            const elements = document.querySelectorAll('.drunken-element');
+            elements.forEach(el => {
+                const rotateValue = (Math.random() * 20) - 10;
+                el.style.transform = `rotate(${rotateValue}deg)`;
+            });
+        }
+        
+        // Функция для изменения цветов
+        function changeColors() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45aaf2', '#fdcb6e', '#a55eea', '#26de81'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            document.body.style.background = randomColor;
+        }
+        
+        // Функция для тряски элементов
+        function shakeEverything() {
+            const elements = document.querySelectorAll('button, textarea, .messages');
+            elements.forEach(el => {
+                el.style.animation = 'shake 0.5s ease';
+                setTimeout(() => {
+                    el.style.animation = '';
+                }, 500);
+            });
+            
+            // Добавляем стиль для тряски
+            const style = document.createElement('style');
+            style.innerHTML = `
+                @keyframes shake {
+                    0%, 100% { transform: translateX(0) rotate(0deg); }
+                    25% { transform: translateX(-10px) rotate(-5deg); }
+                    50% { transform: translateX(10px) rotate(5deg); }
+                    75% { transform: translateX(-5px) rotate(-3deg); }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // Функции для увеличения/уменьшения
+        function makeBigger() {
+            const container = document.querySelector('.container');
+            const currentSize = parseFloat(getComputedStyle(container).fontSize);
+            container.style.fontSize = (currentSize + 2) + 'px';
+        }
+        
+        function makeSmaller() {
+            const container = document.querySelector('.container');
+            const currentSize = parseFloat(getComputedStyle(container).fontSize);
+            container.style.fontSize = (currentSize - 2) + 'px';
+        }
+        
+        // Функция для сохранения сообщений
+        function saveMessage() {
+            const messageInput = document.getElementById('messageInput');
+            const message = messageInput.value.trim();
+            
+            if (message) {
+                // Получаем существующие сообщения из localStorage
+                const savedMessages = JSON.parse(localStorage.getItem('drunkenMessages')) || [];
+                
+                // Добавляем новое сообщение
+                savedMessages.push({
+                    text: message,
+                    time: new Date().toLocaleTimeString()
+                });
+                
+                // Сохраняем обратно в localStorage
+                localStorage.setItem('drunkenMessages', JSON.stringify(savedMessages));
+                
+                // Очищаем поле ввода
+                messageInput.value = '';
+                
+                // Обновляем отображение сообщений
+                displayMessages();
+                
+                // Добавляем веселый эффект
+                messageInput.style.transform = 'rotate(5deg)';
+                setTimeout(() => {
+                    messageInput.style.transform = 'rotate(-5deg)';
+                    setTimeout(() => {
+                        messageInput.style.transform = 'rotate(0deg)';
+                    }, 200);
+                }, 200);
+            }
+        }
+        
+        // Функция для отображения сообщений
+        function displayMessages() {
+            const messagesList = document.getElementById('messagesList');
+            const savedMessages = JSON.parse(localStorage.getItem('drunkenMessages')) || [];
+            
+            messagesList.innerHTML = '';
+            
+            if (savedMessages.length === 0) {
+                messagesList.innerHTML = '<p>Пока нет сообщений. Напишите что-нибудь!</p>';
+            } else {
+                savedMessages.forEach(msg => {
+                    const messageElement = document.createElement('div');
+                    messageElement.classList.add('message-item');
+                    messageElement.innerHTML = `<strong>${msg.time}:</strong> ${msg.text}`;
+                    messagesList.appendChild(messageElement);
+                });
+            }
+        }
+        
+        // Добавляем обработчик события для Enter в текстовом поле
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                saveMessage();
+            }
+        });
+        
+        // Отображаем сообщения при загрузке страницы
+        window.onload = function() {
+            displayMessages();
+            
+            // Добавляем случайные начальные эффекты
+            setTimeout(() => {
+                const randomEffect = Math.floor(Math.random() * 5);
+                switch(randomEffect) {
+                    case 0: rotatePage(); break;
+                    case 1: changeColors(); break;
+                    case 2: shakeEverything(); break;
+                    case 3: makeBigger(); break;
+                    case 4: makeSmaller(); break;
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
